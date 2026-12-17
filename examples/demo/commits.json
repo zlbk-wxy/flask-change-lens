@@ -1,0 +1,40 @@
+[
+  {
+    "sha": "1111111111111111111111111111111111111111",
+    "date": "2026-01-01",
+    "files": [
+      {
+        "path": "src/flask/app.py",
+        "added": 3,
+        "deleted": 1
+      },
+      {
+        "path": "tests/test_app.py",
+        "added": 2,
+        "deleted": 0
+      }
+    ]
+  },
+  {
+    "sha": "2222222222222222222222222222222222222222",
+    "date": "2026-01-02",
+    "files": [
+      {
+        "path": "src/flask/app.py",
+        "added": 2,
+        "deleted": 0
+      }
+    ]
+  },
+  {
+    "sha": "3333333333333333333333333333333333333333",
+    "date": "2026-01-03",
+    "files": [
+      {
+        "path": "tests/test_app.py",
+        "added": 1,
+        "deleted": 1
+      }
+    ]
+  }
+]

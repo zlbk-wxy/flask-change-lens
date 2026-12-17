@@ -1,0 +1,26 @@
+{
+  "changes": [
+    {
+      "name": "flask.app.App.new",
+      "kind": "method",
+      "change": "added",
+      "before": null,
+      "after": "(self)"
+    },
+    {
+      "name": "flask.app.App.old",
+      "kind": "method",
+      "change": "removed",
+      "before": "(self)",
+      "after": null
+    },
+    {
+      "name": "flask.app.f",
+      "kind": "function",
+      "change": "modified",
+      "before": "(x)",
+      "after": "(x, *, debug=False)"
+    }
+  ],
+  "skipped": []
+}

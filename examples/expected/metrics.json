@@ -1,0 +1,14 @@
+{
+  "total_commits": 3,
+  "source_commits": 2,
+  "cochange_commits": 1,
+  "cochange_rate": 0.5,
+  "hotspots": [
+    {
+      "path": "src/flask/app.py",
+      "touches": 2,
+      "churn": 6,
+      "cochanges": 1
+    }
+  ]
+}
