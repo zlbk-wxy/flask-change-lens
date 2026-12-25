@@ -8,7 +8,17 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from changelens.history import collect
+from changelens.history import _commit, collect
+
+
+class NumstatTest(unittest.TestCase):
+    def test_tabs_and_newlines_in_git_output(self):
+        # Windows can't create such a filename. Exercise the raw -z record everywhere.
+        name = "src/flask/中文\t新\n名.py"
+        record = b"1\t2\t" + name.encode("utf-8") + b"\0"
+        with patch("changelens.history._git", side_effect=[b"1717787058\n", record]):
+            result = _commit(Path("."), "a" * 40)
+        self.assertEqual(result["files"], [{"path": name, "added": 1, "deleted": 2}])
 
 
 class HistoryTest(unittest.TestCase):
@@ -46,7 +56,7 @@ class HistoryTest(unittest.TestCase):
         return json.loads((self.out / name).read_text(encoding="utf-8"))
 
     def test_rename_binary_and_unusual_paths(self):
-        new = "src/flask/中文\t新\n名.py"
+        new = "src/flask/中文 新 名.py" if os.name == "nt" else "src/flask/中文\t新\n名.py"
         (self.repo / self.module).rename(self.repo / new)
         (self.repo / "data.bin").write_bytes(b"\0\x80")
         self.commit()

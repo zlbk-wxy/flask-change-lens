@@ -21,6 +21,7 @@ class MetricsTest(unittest.TestCase):
         root = Path(temp.name)
         (root / "commits.json").write_text(json.dumps(records), encoding="utf-8")
         analyze(root)
+        self.assertNotIn(b"\r", (root / "metrics.json").read_bytes())
         return json.loads((root / "metrics.json").read_text(encoding="utf-8"))
 
     def test_empty_and_test_only_inputs_have_null_rate(self):

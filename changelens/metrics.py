@@ -110,4 +110,6 @@ def analyze(data_dir: Path) -> None:
         "cochange_rate": cochange_commits / source_commits if source_commits else None,
         "hotspots": sorted(hotspots.values(), key=lambda item: (-item["touches"], -item["churn"], item["path"])),
     }
-    (data_dir / "metrics.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (data_dir / "metrics.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
