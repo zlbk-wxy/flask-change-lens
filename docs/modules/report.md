@@ -1,5 +1,7 @@
 # 模块 E：离线 HTML 可视化报告（`changelens/report.py`）
 
+> 本文保留模块独立开发时的测试记录。五个模块现已集成，完整结果见[最终验收](../study.md)。
+
 ## 1. 需求与设计目标
 
 模块 E 负责实现 `changelens.report.render(data_dir: Path) -> None`，读取运行目录中的 `manifest.json`、`metrics.json` 与 `api.json`，在同一目录输出自包含、UTF-8（无 BOM）编码的 `report.html`。核心目标包括：

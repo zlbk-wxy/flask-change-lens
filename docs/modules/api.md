@@ -1,5 +1,7 @@
 # C 模块：基于 Python AST 的公开接口变化分析
 
+> 本文保留模块独立开发时的测试记录。五个模块现已集成，完整结果见[最终验收](../study.md)。
+
 > 负责人：C · `yuqing-ctrl`　开发分支：`feat/api`　实现文件：`changelens/api.py`、`tests/test_api.py`　文档：`docs/modules/api.md`
 >
 > 本文用于小组报告，所有数值均来自本仓库实际运行结果。文中“合成样例”与“上游快照实测”分开标注，不混用。
