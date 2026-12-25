@@ -54,7 +54,7 @@ JSON 为 UTF-8 无 BOM，路径相对于上游仓库根目录，用 `/` 分隔�
 
 ## A · 命令行与集成
 
-最终命令如下，开发中各模块独立验收。
+两条命令分别运行合成样例和真实数据分析，详见[集成验收记录](study.md)。
 
 ```shell
 python -m changelens demo --out build/demo
